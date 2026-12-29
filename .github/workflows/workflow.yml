@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
 
+concurrency: publish-main
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -15,24 +17,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --group dev
       - run: uv run pytest
-      - name: Set unique release version
-        env:
-          RUN_NUMBER: ${{ github.run_number }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          python - <<'PY'
-          import os
-          import re
-          from pathlib import Path
-
-          path = Path("pyproject.toml")
-          text = path.read_text()
-          version = re.search(r'^version = "([^"]+)"', text, re.MULTILINE).group(1)
-          number = int(os.environ["RUN_NUMBER"])
-          attempt = int(os.environ["RUN_ATTEMPT"])
-          version = f"{version}.post{number * 1000 + attempt}"
-          text = re.sub(r'^version = "[^"]+"', f'version = "{version}"', text, count=1, flags=re.MULTILINE)
-          path.write_text(text)
-          PY
+      - name: Select next semantic patch version
+        run: python scripts/next_version.py
       - run: uv build
       - uses: pypa/gh-action-pypi-publish@release/v1
