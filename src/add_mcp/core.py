@@ -1,8 +1,9 @@
 from pathlib import Path
+
 from .agents.registry import AGENTS
 from .config.manager import update
-from .models import Server
 from .exceptions import AddMcpError
+from .models import Server
 
 
 def install(server: Server, agents: list[str], scope: str, cwd: Path,

@@ -1,9 +1,10 @@
-from dataclasses import dataclass
-from pathlib import Path
 import os
 import sys
-from ..models import Server
+from dataclasses import dataclass
+from pathlib import Path
+
 from ..exceptions import AddMcpError
+from ..models import Server
 
 
 @dataclass(frozen=True)

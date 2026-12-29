@@ -1,7 +1,7 @@
 import argparse
-from importlib.metadata import version, PackageNotFoundError
-from pathlib import Path
 import sys
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 
 from .agents.registry import AGENTS
 from .core import install

@@ -1,7 +1,8 @@
 import pytest
+
+from add_mcp.exceptions import AddMcpError
 from add_mcp.sources.base import resolve_source
 from add_mcp.sources.github import parse_github
-from add_mcp.exceptions import AddMcpError
 
 
 @pytest.mark.parametrize("url", ["owner/repo", "https://github.com/owner/repo",

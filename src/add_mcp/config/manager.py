@@ -1,8 +1,9 @@
 """Read and atomically update agent configuration documents."""
-from pathlib import Path
+import json
 import os
 import tempfile
-import json
+from pathlib import Path
+
 import json5
 import tomlkit
 from ruamel.yaml import YAML

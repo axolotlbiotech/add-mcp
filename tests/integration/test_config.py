@@ -1,10 +1,11 @@
 import json
-from pathlib import Path
+
 import pytest
+
 from add_mcp.agents.registry import AGENTS
 from add_mcp.config.manager import update
-from add_mcp.models import Server
 from add_mcp.exceptions import AddMcpError
+from add_mcp.models import Server
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
-from dataclasses import dataclass
 import re
-from urllib.parse import parse_qs, urlsplit, unquote
+from dataclasses import dataclass
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from ..exceptions import AddMcpError
 from ..models import Server

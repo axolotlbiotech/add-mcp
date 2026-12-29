@@ -1,4 +1,5 @@
 from urllib.parse import urlsplit
+
 from ..exceptions import AddMcpError
 from ..models import Server, Transport
 

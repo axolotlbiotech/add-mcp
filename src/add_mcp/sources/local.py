@@ -1,8 +1,8 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from ..models import Server
 from ..exceptions import AddMcpError
+from ..models import Server
 
 
 def local_server(source: str, name: str | None, args: list[str], env: dict[str, str]) -> Server:
