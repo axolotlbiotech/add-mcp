@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "add-mcp"
+version = "0.1.0"
+description = "Add Python, local and remote MCP servers to AI agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "add-mcp contributors"}]
+dependencies = ["tomlkit>=0.13", "ruamel.yaml>=0.18", "json5>=0.9.25"]
+
+[project.scripts]
+add-mcp = "add_mcp.cli:main"
+
+[project.urls]
+Repository = "https://github.com/neon-solutions/add-mcp"
+Issues = "https://github.com/neon-solutions/add-mcp/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "build>=1.2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/add_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/pyproject.toml", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
