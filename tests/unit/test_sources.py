@@ -34,3 +34,23 @@ def test_remote():
     assert resolve_source("https://example.com/mcp", None, [], {}, "http").transport == "http"
     with pytest.raises(AddMcpError):
         resolve_source("https://example.com/mcp", None, ["x"], {})
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://mcp.notion.com/mcp", "notion"),
+        ("https://mcp.deepwiki.com/mcp", "deepwiki"),
+        ("https://mcp.context7.com/sse", "context7"),
+        ("https://example.com/mcp", "example"),
+        ("https://example.com/services/notion/mcp/", "example"),
+        ("https://example.com/custom", "custom"),
+        ("http://localhost:8000/mcp", "localhost"),
+    ],
+)
+def test_remote_name(url, expected):
+    assert resolve_source(url, None, [], {}).name == expected
+
+
+def test_remote_explicit_name():
+    assert resolve_source("https://mcp.notion.com/mcp", "my-notion", [], {}).name == "my-notion"
